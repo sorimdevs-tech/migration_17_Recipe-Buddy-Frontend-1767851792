@@ -48,6 +48,7 @@ public class ReplyRecycleAdapter extends RecyclerView.Adapter<ReplyViewHolder>{
     @NonNull
     @Override
     public ReplyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        Objects.requireNonNull(parent, "parent cannot be null");
         View view = LayoutInflater.from(context).inflate(R.layout.reply_recycle_ui,parent,false);
         return new ReplyViewHolder(view);
     }
@@ -55,6 +56,7 @@ public class ReplyRecycleAdapter extends RecyclerView.Adapter<ReplyViewHolder>{
 
     @Override
     public void onBindViewHolder(@NonNull ReplyViewHolder holder, int position) {
+        Objects.requireNonNull(holder, "holder cannot be null");
         Reply reply = replies.get(position);
 //        Log.e("retrofit_eee", "onBindViewHolder: "+reply.toString());
 
@@ -75,6 +77,8 @@ public class ReplyRecycleAdapter extends RecyclerView.Adapter<ReplyViewHolder>{
             apiServices.deleteReply(reply.getReply_id()).enqueue(new Callback<Void>() {
                 @Override
                 public void onResponse(Call<Void> call, Response<Void> response) {
+        Objects.requireNonNull(response, "response cannot be null");
+        Objects.requireNonNull(call, "call cannot be null");
 
                     //REFETCH REPLY
                     apiServices.getReply(reply.getComment_id()).enqueue(new Callback<ArrayList<Reply>>() {
@@ -95,6 +99,7 @@ public class ReplyRecycleAdapter extends RecyclerView.Adapter<ReplyViewHolder>{
 
                         @Override
                         public void onFailure(Call<ArrayList<Reply>> call, Throwable t) {
+        Objects.requireNonNull(t, "t cannot be null");
                             Log.e("Retrofit", "Request failed: " + t.getMessage());
                         }
                     });

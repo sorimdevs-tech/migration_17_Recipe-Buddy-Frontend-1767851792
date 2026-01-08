@@ -58,6 +58,8 @@ public class ShowReceipe extends AppCompatActivity {
 
                 @Override
                 public void onResponse(Call<ArrayList<RecipeSteps>> call, Response<ArrayList<RecipeSteps>> response) {
+        Objects.requireNonNull(response, "response cannot be null");
+        Objects.requireNonNull(call, "call cannot be null");
                     if (response.isSuccessful() && response.body() != null) {
                         ArrayList<RecipeSteps> steps = response.body();
 
@@ -72,6 +74,7 @@ public class ShowReceipe extends AppCompatActivity {
 
                 @Override
                 public void onFailure(Call<ArrayList<RecipeSteps>> call, Throwable t) {
+        Objects.requireNonNull(t, "t cannot be null");
 
                 }
             });

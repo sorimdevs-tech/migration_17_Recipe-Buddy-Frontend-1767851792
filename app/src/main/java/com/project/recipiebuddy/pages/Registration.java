@@ -54,6 +54,8 @@ public class Registration extends AppCompatActivity {
                     apiService.addUser(appUser).enqueue(new Callback<String>() {
                         @Override
                         public void onResponse(Call<String> call, Response<String> response) {
+        Objects.requireNonNull(response, "response cannot be null");
+        Objects.requireNonNull(call, "call cannot be null");
                             if (response.isSuccessful()) {
                                 Log.d("Retrofit", "Response: " + response.body());
                                 Toast.makeText(getApplicationContext(),"Account Created!",Toast.LENGTH_LONG).show();
@@ -66,6 +68,7 @@ public class Registration extends AppCompatActivity {
 
                         @Override
                         public void onFailure(Call<String> call, Throwable t) {
+        Objects.requireNonNull(t, "t cannot be null");
                             Log.e("Retrofit", "Error: " + t.getMessage());
                         }
                     });
